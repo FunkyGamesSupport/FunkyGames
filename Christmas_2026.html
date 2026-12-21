@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Hop In! It's Xmas - Funky Games Holiday Notice</title>
+
+  <!-- 👇 群組連結預覽圖設定 (Open Graph / Telegram / Line / Discord) -->
+  <!-- 上傳 GitHub 後，請確認圖片網址與實際路徑一致 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 Merry Christmas from Funky Games! (Next Stop: 2027)" />
+  <meta property="og:description" content="Holiday Notice: API integration support paused from Dec 24, 18:00 to Dec 28, 11:00 (GMT+8). 24/7 emergency technical support remains available!" />
+  <meta property="og:image" content="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg" />
+  <meta property="og:image:width" content="1400" />
+  <meta property="og:image:height" content="875" />
+  <meta property="og:url" content="https://funkygamessupport.github.io/FunkyGames/Christmas.html" />
+
+  <!-- Twitter Card (部分通訊軟體也會讀取) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎄 Merry Christmas from Funky Games!" />
+  <meta name="twitter:description" content="API integration support paused: Dec 24, 18:00 – Dec 28, 11:00 (GMT+8). 24/7 emergency support available." />
+  <meta name="twitter:image" content="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg" />
+
+  <style>
+    :root {
+      --bg-dark: #070b1e;
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff2e63;
+      --neon-gold: #ffd166;
+      --card-bg: rgba(13, 21, 52, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #16245c 0%, #090f2b 45%, #040712 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 32px 16px 60px;
+      position: relative;
+    }
+
+    /* 飄雪畫布 */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 頂部徽章 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 46, 99, 0.18);
+      border: 1px solid rgba(255, 46, 99, 0.55);
+      color: #ffe3ea;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(255, 46, 99, 0.35);
+      margin-bottom: 18px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--neon-gold), #ffffff, var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #94e9ff;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* 主視覺卡片 */
+    .banner-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      box-shadow:
+        0 0 40px rgba(0, 240, 255, 0.25),
+        0 20px 50px rgba(0, 0, 0, 0.6);
+      margin-bottom: 28px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .banner-card:hover {
+      transform: translateY(-4px) scale(1.008);
+      box-shadow:
+        0 0 55px rgba(255, 209, 102, 0.35),
+        0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .banner-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* 停機時間亮點條 */
+    .time-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 46, 99, 0.2), rgba(0, 240, 255, 0.14));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .time-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--neon-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .time-value {
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+
+    /* 雙語公告卡片網格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .notice-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 233, 255, 0.22);
+      border-radius: 20px;
+      padding: 26px 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notice-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-gold), var(--neon-cyan));
+    }
+
+    .notice-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--neon-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-card p {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: 700;
+      background: rgba(255, 46, 99, 0.28);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 46, 99, 0.45);
+    }
+
+    .support-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .sign {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+      color: var(--neon-cyan);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="badge">🚕 Next Stop: 2027 • Holiday Notice</div>
+      <h1>Hop In! It’s Xmas.</h1>
+      <p class="subtitle">Wishing you a joyful holiday season &amp; a thrilling ride into 2027!</p>
+    </header>
+
+    <!-- 聖誕主視覺圖片 -->
+    <div class="banner-card">
+      <img src="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg" alt="Funky Games Christmas Banner - Hop In! It's Xmas. Next Stop: 2027" />
+    </div>
+
+    <!-- 公告時間重點條 -->
+    <div class="time-bar">
+      <span class="time-label">⏳ Support Pause Window</span>
+      <span class="time-value">Dec 24, 18:00 – Dec 28, 11:00 (GMT+8)</span>
+    </div>
+
+    <!-- 中英文公告 -->
+    <div class="grid">
+      <!-- English -->
+      <section class="notice-card">
+        <h2>🎄 Christmas Holiday Announcement</h2>
+        <p>Dear Partners,</p>
+        <p>
+          In observance of the Christmas National Holiday, our API integration support will be temporarily suspended from
+          <span class="highlight">December 24, 18:00 to December 28, 11:00 (GMT+8)</span>.
+        </p>
+        <p>
+          <span class="support-pill">✅ 24/7 Emergency Technical Support Remains Available</span>
+        </p>
+        <p>
+          Please feel free to reach out to us for any critical technical issues. We apologize for any inconvenience and truly appreciate your understanding.
+        </p>
+        <div class="sign">Sincerely, FunkyGames Team</div>
+      </section>
+
+      <!-- 中文 -->
+      <section class="notice-card">
+        <h2>🎄 圣诞节国定假日通知</h2>
+        <p>尊敬的合作伙伴，您好：</p>
+        <p>
+          因应圣诞节国定假日，我们将于
+          <span class="highlight">12 月 24 日 18:00 至 12 月 28 日 11:00（GMT+8）</span>
+          暂停 API 串接／技术对接相关咨询服务。
+        </p>
+        <p>
+          <span class="support-pill">✅ 24/7 紧急技术支援服务仍正常运作</span>
+        </p>
+        <p>
+          如遇任何重大或紧急的技术问题，欢迎随时与我们联系。对此造成的不便，敬请谅解，并感谢您的理解与支持。
+        </p>
+        <div class="sign">FunkyGames 团队 敬上</div>
+      </section>
+    </div>
+
+    <footer>
+      <p>© 2026 Funky Games • <a href="https://funkygames.io" target="_blank" rel="noopener">funkygames.io</a></p>
+    </footer>
+  </div>
+
+  <!-- 輕量飄雪特效 -->
+  <script>
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let width, height, flakes;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: Math.min(80, Math.floor(width / 16)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1,
+        s: Math.random() * 1.1 + 0.4,
+        d: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.s;
+        f.x += f.d;
+        if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+      ctx.fill();
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
