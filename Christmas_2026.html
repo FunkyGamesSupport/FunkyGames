@@ -6,14 +6,22 @@
   <title>🎄 Hop In! It's Xmas - Funky Games Holiday Notice</title>
 
   <!-- 👇 群組連結預覽圖設定 (Open Graph / Telegram / Line / Discord) -->
-  <!-- 上傳 GitHub 後，請確認圖片網址與實際路徑一致 -->
-  <meta property="og:type" content="website" />
+  <!-- 靜態封面圖（Telegram / LINE 主要抓這張，務必保留） -->
+  <meta property="og:type" content="video.other" />
   <meta property="og:title" content="🎄 Merry Christmas from Funky Games! (Next Stop: 2027)" />
   <meta property="og:description" content="Holiday Notice: API integration support paused from Dec 24, 18:00 to Dec 28, 11:00 (GMT+8). 24/7 emergency technical support remains available!" />
   <meta property="og:image" content="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg" />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="875" />
-  <meta property="og:url" content="https://funkygamessupport.github.io/FunkyGames/Christmas.html" />
+  <meta property="og:url" content="https://funkygamessupport.github.io/FunkyGames/Christmas_2026.html" />
+
+  <!-- 影片預覽標籤（Discord / 部分支援平台會讀取） -->
+  <!-- 請將 YOUR_VIDEO_NAME.mp4 換成你上傳到 GitHub 的實際影片路徑 -->
+  <meta property="og:video" content="https://funkygamessupport.github.io/FunkyGames/images/icons/Animate the reference image into 1448372876 NpQ.mp4" />
+  <meta property="og:video:secure_url" content="https://funkygamessupport.github.io/FunkyGames/images/icons/Animate the reference image into 1448372876 NpQ.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1400" />
+  <meta property="og:video:height" content="875" />
 
   <!-- Twitter Card (部分通訊軟體也會讀取) -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -121,7 +129,8 @@
         0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
-    .banner-card img {
+    .banner-card img,
+    .banner-card video {
       width: 100%;
       display: block;
       object-fit: cover;
@@ -259,9 +268,16 @@
       <p class="subtitle">Wishing you a joyful holiday season &amp; a thrilling ride into 2027!</p>
     </header>
 
-    <!-- 聖誕主視覺圖片 -->
+    <!-- 聖誕主視覺影片（載入前會先顯示 poster 靜態圖） -->
     <div class="banner-card">
-      <img src="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg" alt="Funky Games Christmas Banner - Hop In! It's Xmas. Next Stop: 2027" />
+      <video
+        src="https://funkygamessupport.github.io/FunkyGames/images/icons/YOUR_VIDEO_NAME.mp4"
+        poster="https://funkygamessupport.github.io/FunkyGames/images/icons/261216Xmas_banner_1400x875.jpg"
+        autoplay
+        loop
+        muted
+        playsinline
+      ></video>
     </div>
 
     <!-- 公告時間重點條 -->
